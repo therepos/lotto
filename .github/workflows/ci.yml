@@ -43,6 +43,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install pandas requests beautifulsoup4 markdown
 
+      # main only takes changes through pull requests, so the scheduled data updates
+      # are kept on the `data` branch instead. Start from the newest saved data there.
+      - name: Restore saved data
+        run: |
+          if git fetch --depth=1 origin +refs/heads/data:refs/remotes/origin/data; then
+            git restore --source=origin/data --worktree -- static/data/
+            echo "Restored static/data/ from the data branch."
+          else
+            echo "No data branch yet; using the data on main."
+          fi
+
       - name: Fetch data
         id: fetch
         continue-on-error: true  # site still deploys from existing data if a source is down
@@ -51,14 +62,22 @@ jobs:
       - name: Build site into _site/
         run: python scripts/buildpage.py
 
-      - name: Commit updated data
+      - name: Save updated data to the data branch
         run: |
-          git config user.name "therepos"
-          git config user.email "therepos@users.noreply.github.com"
-          if ! git diff --quiet -- static/data/; then
+          git config --global user.name "therepos"
+          git config --global user.email "therepos@users.noreply.github.com"
+          base=origin/data
+          git rev-parse -q --verify "$base" >/dev/null || base=HEAD
+          wt="$RUNNER_TEMP/data-branch"
+          git worktree add --detach "$wt" "$base"
+          rm -rf "$wt/static/data"
+          mkdir -p "$wt/static"
+          cp -r static/data "$wt/static/data"
+          cd "$wt"
+          if [ -n "$(git status --porcelain -- static/data/)" ]; then
             git add static/data/
             git commit -m "chore(data): update lottery data"
-            git push
+            git push origin HEAD:refs/heads/data
           else
             echo "No data changes."
           fi
