@@ -22,11 +22,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -90,10 +87,19 @@ jobs:
         with:
           path: '_site'
 
+      - name: Report fetch failure
+        if: steps.fetch.outcome == 'failure'
+        run: echo "::warning::Data fetch failed for one or more sources; deploying with existing data."
+
+  # Own job: run straight after the upload in the same job, deploy-pages sometimes
+  # finds no artifact yet ("No artifacts named github-pages were found").
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Report fetch failure
-        if: steps.fetch.outcome == 'failure'
-        run: echo "::warning::Data fetch failed for one or more sources; deployed with existing data."
