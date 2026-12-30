@@ -1,0 +1,12 @@
+name: Sync agents
+on:
+  schedule:
+    - cron: '20 13 * * *'  # 13:20 UTC = 21:20 SGT daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    uses: therepos/.github/.github/workflows/ci-sync-agents.yml@main
