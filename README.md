@@ -17,7 +17,7 @@ lotto
 ├── static/
 │   └── data/
 ├── requirements.txt
-└── .github/workflows/ci.yml
+└── .github/workflows/ci-publish.yml
 ```
 
 ## Notes
