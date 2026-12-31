@@ -1,0 +1,13 @@
+name: Readme
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    uses: therepos/.github/.github/workflows/ci-readme.yml@main

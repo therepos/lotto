@@ -1,33 +1,30 @@
-# Usage
+## Usage
 
-Analyse Singapore Pools Toto results.
+Web page of Singapore and Malaysia Toto results with number statistics, published on GitHub Pages.
 
-# Structure
+## Structure
 
 ```
 lotto
 ├── .github
 │   └── workflows
-├── scripts/
+│       └── ci-publish.yml
+├── scripts
 │   ├── getdata.py
 │   └── buildpage.py
-├── src/
-│   ├── __init__.py          
-│   └── analysis/           
-├── static/
-│   └── data/
-├── requirements.txt
-└── .github/workflows/ci-publish.yml
+├── src
+│   └── analysis
+├── static
+│   └── data
+└── requirements.txt
 ```
 
-## Notes
-
-- recommendation
-- better in app? js vs py deploy
+- **ci-publish.yml** - fetches new results and publishes the page every 6 hours, and on every change.
+- **getdata.py** - reads the results from Lottolyzer; when the site is down the page is built from the saved data.
+- **buildpage.py** - builds the page from every analysis it finds.
+- **analysis** - one pair of files per section of the page: distribution, frequencies, heatmap and lookup.
+- **data** - one results file per game. The newest copies are on the `data` branch, not on `main`.
 
 ## Resources
 
 - [Lottolyzer](https://en.lottolyzer.com/history/singapore/toto)
-
-
-
