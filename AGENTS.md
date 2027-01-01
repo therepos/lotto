@@ -37,6 +37,15 @@ These apply in every therepos repo. This repo's own rules, outside this section,
 - Workflows are named `ci-<name>.yml`. Helpers used only by workflows live in `.github/scripts/`.
 - Interface text is for non-technical users: short labels, no jargon, errors that say what to do.
 
+### App icons
+
+- A guide, not a formula: the owner likes an icon that feels subtly raised without trying hard.
+- The mark is flat: one bold shape in few colours, with no glow, gradient or depth drawn on it.
+- The raised feel comes from the tile: choose one whose edge the phone can show. A dark tile fades softly from
+  top to bottom and is never pure black, which hides the edge.
+- Draw it at the scale of the other therepos icons, and mock it beside them on a light and a dark wallpaper
+  before building.
+
 ### Safety
 
 - Never commit tokens, passwords, LAN IPs, serial numbers, MAC addresses or personal data: most repos are public.
